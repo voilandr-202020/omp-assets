@@ -68,7 +68,7 @@
 <body>
 <header>
   <h1>Мастер-спальня — тест логики выключателей</h1>
-  <div class="hint">На 106.1 короткое нажатие любой клавиши управляет В40 по таблице Wirenboard. Остальные комбинации 106.1 показаны как черновик. Удержание A закрывает, B открывает шторы в тренажёре. Выход привода требует сверки. Тап — короткое нажатие; держать дольше 0,6 с — удержание (клавиша станет оранжевой, тогда отпускайте).</div>
+  <div class="hint">На 99.2 и 102.1 два быстрых нажатия одной клавиши управляют светом, удержание A открывает шторы, удержание B закрывает. Удержание A+B на любом посту гасит свет спальни. На 106.1 короткое A+B и удержания отдельных клавиш показаны как черновик. Тап — короткое нажатие; держать дольше 0,6 с — удержание (клавиша станет оранжевой, тогда отпускайте).</div>
 </header>
 <div class="wrap">
 <svg id="plan" xmlns="http://www.w3.org/2000/svg">
@@ -87,7 +87,7 @@
 </div>
 </div>
 <script>
-const CFG = {"title": "Мастер-спальня", "hint": "На 106.1 короткое нажатие любой клавиши управляет В40 по таблице Wirenboard. Остальные комбинации 106.1 показаны как черновик. Удержание A закрывает, B открывает шторы в тренажёре. Выход привода требует сверки.", "img": "spalnya_plan.png", "imgW": 645, "imgH": 804, "w": 645, "h": 930, "compact": true, "wide": true, "planMaxWidth": 510, "ps": 0.36, "mr": 8, "is": 0.68, "out": "~/workspace/remont/files/wirenboard-trenazher/Мастер-спальня — тренажёр выключателей.html", "masks": [[[0, 0], [105, 0], [199, 80], [62, 290], [62, 715], [0, 715]], [[173, 774], [215, 774], [215, 804], [0, 804], [0, 784], [173, 784]], [[268, 310], [537, 310], [537, 339], [268, 339]], [[268, 310], [537, 310], [537, 339], [268, 339]]], "items": [{"kind": "spot", "out": "397", "c": [530, 545]}, {"kind": "spot", "out": "397", "c": [530, 193]}, {"kind": "spot", "out": "395", "c": [294, 369]}, {"kind": "spot", "out": "396", "c": [148, 214]}, {"kind": "wall", "out": "391", "c": [580, 537]}, {"kind": "wall", "out": "392", "c": [580, 209]}, {"kind": "poly", "out": "393", "pts": [[63, 730], [63, 271], [175, 124], [569, 124]]}, {"kind": "poly", "out": "394", "pts": [[580, 224], [580, 514], [580, 676], [126, 676]]}, {"kind": "wall", "out": "398", "c": [174, 129]}, {"kind": "curtain", "out": "RBedroomCurtain", "a": [255, 115], "b": [567, 115], "so": [0, -22]}], "switches": {"s97": {"idx": "97.1", "title": "97.1", "mark": [231, 730], "plate": [62, 816], "rules": {"A|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "A|удержание": {"out": [], "op": "none", "text": "Резерв"}, "B|короткое": {"out": ["393", "394"], "op": "toggle", "text": "Подсветка 112.1 и 112.2 — вкл/выкл вместе"}, "B|удержание": {"out": [], "op": "none", "text": "Резерв"}, "A+B|короткое": {"out": ["393", "394", "395", "396", "397"], "op": "on", "text": "Включить весь свет мастер-спальни, кроме бра 100.1 и 101.1"}, "A+B|удержание": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Выключить весь свет мастер-спальни"}}, "di": "291"}, "s99": {"idx": "99.2", "title": "99.2", "mark": [580, 552], "plate": [193, 816], "rules": {"A|короткое": {"out": ["391"], "op": "toggle", "text": "Настенный светильник 100.1 — вкл/выкл"}, "A|удержание": {"out": ["397"], "op": "toggle", "text": "Потолочные В37 и В39 — вкл/выкл вместе"}, "B|короткое": {"out": ["392"], "op": "toggle", "text": "Настенный светильник 101.1 — вкл/выкл"}, "B|удержание": {"out": ["393", "394"], "op": "toggle", "text": "Закарнизная подсветка 112.1 и 112.2 — вкл/выкл вместе"}, "A+B|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "A+B|удержание": {"out": [], "op": "none", "text": "Резерв"}}, "di": "292"}, "s102": {"idx": "102.1", "title": "102.1", "mark": [580, 171], "plate": [322, 816], "rules": {"A|короткое": {"out": ["391"], "op": "toggle", "text": "Настенный светильник 100.1 — вкл/выкл"}, "A|удержание": {"out": ["393", "394"], "op": "toggle", "text": "Закарнизная подсветка 112.1 и 112.2 — вкл/выкл вместе"}, "B|короткое": {"out": ["392"], "op": "toggle", "text": "Настенный светильник 101.1 — вкл/выкл"}, "B|удержание": {"out": ["397"], "op": "toggle", "text": "Потолочные В37 и В39 — вкл/выкл вместе"}, "A+B|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "A+B|удержание": {"out": [], "op": "none", "text": "Резерв"}}, "di": "293"}, "s104": {"idx": "104.1", "title": "104.1", "mark": [259, 99], "plate": [451, 816], "rules": {"A|короткое": {"out": ["398"], "op": "toggle", "text": "Свет на балконе — вкл/выкл"}, "A|удержание": {"out": [], "op": "none", "text": "Резерв"}, "B|короткое": {"out": ["398"], "op": "toggle", "text": "Свет на балконе — вкл/выкл"}, "B|удержание": {"out": [], "op": "none", "text": "Резерв"}, "A+B|короткое": {"out": [], "op": "none", "text": "Резерв"}, "A+B|удержание": {"out": [], "op": "none", "text": "Резерв"}}, "di": "294"}, "s106": {"idx": "106.1", "title": "106.1", "mark": [164, 136], "plate": [581, 816], "rules": {"A|короткое": {"out": ["396"], "op": "toggle", "text": "Потолочный В40 — вкл/выкл"}, "A|удержание": {"out": ["RBedroomCurtain"], "op": "close", "text": "Черновик: Закрыть шторы"}, "B|короткое": {"out": ["396"], "op": "toggle", "text": "Потолочный В40 — вкл/выкл"}, "B|удержание": {"out": ["RBedroomCurtain"], "op": "open", "text": "Черновик: Открыть шторы"}, "A+B|короткое": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Черновик: Выключить весь свет мастер-спальни"}, "A+B|удержание": {"out": [], "op": "none", "text": "Черновик: Резерв"}}, "di": "295"}}};
+const CFG = {"title": "Мастер-спальня", "hint": "На 99.2 и 102.1 два быстрых нажатия одной клавиши управляют светом, удержание A открывает шторы, удержание B закрывает. Удержание A+B на любом посту гасит свет спальни. На 106.1 короткое A+B и удержания отдельных клавиш показаны как черновик.", "img": "spalnya_plan.png", "imgW": 645, "imgH": 804, "w": 645, "h": 930, "compact": true, "wide": true, "planMaxWidth": 510, "ps": 0.36, "mr": 8, "is": 0.68, "out": "~/workspace/remont/files/wirenboard-trenazher/Мастер-спальня — тренажёр выключателей.html", "masks": [[[0, 0], [105, 0], [199, 80], [62, 290], [62, 715], [0, 715]], [[173, 774], [215, 774], [215, 804], [0, 804], [0, 784], [173, 784]], [[268, 310], [537, 310], [537, 339], [268, 339]], [[268, 310], [537, 310], [537, 339], [268, 339]]], "items": [{"kind": "spot", "out": "397", "c": [530, 545]}, {"kind": "spot", "out": "397", "c": [530, 193]}, {"kind": "spot", "out": "395", "c": [294, 369]}, {"kind": "spot", "out": "396", "c": [148, 214]}, {"kind": "wall", "out": "391", "c": [580, 537]}, {"kind": "wall", "out": "392", "c": [580, 209]}, {"kind": "poly", "out": "393", "pts": [[63, 730], [63, 271], [175, 124], [569, 124]]}, {"kind": "poly", "out": "394", "pts": [[580, 224], [580, 514], [580, 676], [126, 676]]}, {"kind": "wall", "out": "398", "c": [174, 129]}, {"kind": "curtain", "out": "571", "a": [255, 115], "b": [567, 115], "so": [0, -22]}], "switches": {"s97": {"idx": "97.1", "title": "97.1", "mark": [231, 730], "plate": [62, 816], "rules": {"A|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "A|удержание": {"out": [], "op": "none", "text": "Резерв"}, "B|короткое": {"out": ["393", "394"], "op": "toggle", "text": "Подсветка 112.1 и 112.2 — вкл/выкл вместе"}, "B|удержание": {"out": [], "op": "none", "text": "Резерв"}, "A+B|короткое": {"out": ["393", "394", "395", "396", "397"], "op": "on", "text": "Включить весь свет мастер-спальни, кроме бра 100.1 и 101.1"}, "A+B|удержание": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Выключить весь свет мастер-спальни"}}, "di": "291"}, "s99": {"idx": "99.2", "title": "99.2", "mark": [580, 552], "plate": [193, 816], "rules": {"A|короткое": {"out": ["391"], "op": "toggle", "text": "Настенный светильник 100.1 — вкл/выкл"}, "A|удержание": {"out": ["571"], "op": "open", "text": "Открыть шторы мастер-спальни"}, "B|короткое": {"out": ["392"], "op": "toggle", "text": "Настенный светильник 101.1 — вкл/выкл"}, "B|удержание": {"out": ["571"], "op": "close", "text": "Закрыть шторы мастер-спальни"}, "A+B|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "A+B|удержание": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Выключить весь свет мастер-спальни"}, "A|двойное": {"out": ["397"], "op": "toggle", "text": "Потолочные В37 и В39 — вкл/выкл вместе"}, "B|двойное": {"out": ["393", "394"], "op": "toggle", "text": "Закарнизная подсветка 112.1 и 112.2 — вкл/выкл вместе"}}, "di": "292"}, "s102": {"idx": "102.1", "title": "102.1", "mark": [580, 171], "plate": [322, 816], "rules": {"A|короткое": {"out": ["391"], "op": "toggle", "text": "Настенный светильник 100.1 — вкл/выкл"}, "A|удержание": {"out": ["571"], "op": "open", "text": "Открыть шторы мастер-спальни"}, "B|короткое": {"out": ["392"], "op": "toggle", "text": "Настенный светильник 101.1 — вкл/выкл"}, "B|удержание": {"out": ["571"], "op": "close", "text": "Закрыть шторы мастер-спальни"}, "A+B|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "A+B|удержание": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Выключить весь свет мастер-спальни"}, "A|двойное": {"out": ["393", "394"], "op": "toggle", "text": "Закарнизная подсветка 112.1 и 112.2 — вкл/выкл вместе"}, "B|двойное": {"out": ["397"], "op": "toggle", "text": "Потолочные В37 и В39 — вкл/выкл вместе"}}, "di": "293"}, "s104": {"idx": "104.1", "title": "104.1", "mark": [259, 99], "plate": [451, 816], "rules": {"A|короткое": {"out": ["398"], "op": "toggle", "text": "Свет на балконе — вкл/выкл"}, "A|удержание": {"out": [], "op": "none", "text": "Резерв"}, "B|короткое": {"out": ["398"], "op": "toggle", "text": "Свет на балконе — вкл/выкл"}, "B|удержание": {"out": [], "op": "none", "text": "Резерв"}, "A+B|короткое": {"out": [], "op": "none", "text": "Резерв"}, "A+B|удержание": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Выключить весь свет мастер-спальни"}}, "di": "294"}, "s106": {"idx": "106.1", "title": "106.1", "mark": [164, 136], "plate": [581, 816], "rules": {"A|короткое": {"out": ["396"], "op": "toggle", "text": "Потолочный В40 — вкл/выкл"}, "A|удержание": {"out": ["571"], "op": "close", "text": "Черновик: Закрыть шторы"}, "B|короткое": {"out": ["396"], "op": "toggle", "text": "Потолочный В40 — вкл/выкл"}, "B|удержание": {"out": ["571"], "op": "open", "text": "Черновик: Открыть шторы"}, "A+B|короткое": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Черновик: Выключить весь свет мастер-спальни"}, "A+B|удержание": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Выключить весь свет мастер-спальни"}}, "di": "295"}}};
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
@@ -188,13 +188,28 @@ function log(html, warn) {
   if (box.firstChild && box.firstChild.classList && box.firstChild.classList.contains('muted')) box.innerHTML = '';
   const d = document.createElement('div'); d.innerHTML = html; if (warn) d.className = 'warn'; box.prepend(d);
 }
-function bindPress(node, cb) {
-  let t0 = 0, timer = 0;
+function bindPress(node, cb, hasDouble = false) {
+  let t0 = 0, timer = 0, pendingTap = 0;
   const start = e => { if (!CFG.compact) e.preventDefault(); if (t0) return; t0 = Date.now(); node.classList.add('pressed');
     timer = setTimeout(() => node.classList.add('held'), 600); };
   const end = e => { if (!CFG.compact) e.preventDefault(); if (!t0) return; clearTimeout(timer); node.classList.remove('pressed', 'held');
     const press = mode === 'short' ? 'короткое' : mode === 'hold' ? 'удержание' : (Date.now() - t0 >= 600 ? 'удержание' : 'короткое');
-    t0 = 0; cb(press); };
+    t0 = 0;
+    if (mode === 'auto' && hasDouble && press === 'короткое') {
+      if (pendingTap) {
+        clearTimeout(pendingTap);
+        pendingTap = 0;
+        cb('двойное');
+      } else {
+        pendingTap = setTimeout(() => {
+          pendingTap = 0;
+          cb('короткое');
+        }, 320);
+      }
+      return;
+    }
+    cb(mode === 'double' ? 'двойное' : press);
+  };
   const cancel = () => { clearTimeout(timer); node.classList.remove('pressed', 'held'); t0 = 0; };
   if (CFG.compact) {
     node.addEventListener('pointerdown', e => { if (e.isPrimary && e.button === 0) start(e); });
@@ -224,9 +239,9 @@ function renderSwitchCard(id, sw, keys) {
     button.textContent = key === 'A+B' ? 'A + B вместе' : key;
     button.setAttribute('aria-label', `${sw.idx}, клавиша ${button.textContent}`);
     if (keys.length === 1) button.style.gridColumn = '1 / -1';
-    bindPress(button, press => apply(id, key, press));
+    bindPress(button, press => apply(id, key, press), Boolean(sw.rules[key + '|двойное']));
     button.addEventListener('click', event => {
-      if (event.detail === 0) apply(id, key, mode === 'hold' ? 'удержание' : 'короткое');
+      if (event.detail === 0) apply(id, key, mode === 'hold' ? 'удержание' : mode === 'double' ? 'двойное' : 'короткое');
     });
     card.append(button);
   }
@@ -253,17 +268,24 @@ for (const [id, sw] of Object.entries(CFG.switches)) {
     const kg = el('g', { class: 'key' }, g);
     el('rect', { x: px - 100 + i * 102, y: py + 42, width: kw, height: 140, rx: 8 }, kg);
     const t = el('text', { x: px - 100 + i * 102 + kw / 2, y: py + 123, 'text-anchor': 'middle' }, kg); t.textContent = keys.length === 1 ? 'клавиша' : k;
-    bindPress(kg, p => apply(id, k, p));
+    bindPress(kg, p => apply(id, k, p), Boolean(sw.rules[k + '|двойное']));
   });
   if (keys.length > 1) {
     const bg = el('g', { class: 'key both' }, g);
     el('rect', { x: px - 100, y: py + 192, width: 200, height: 52, rx: 8 }, bg);
     const bt = el('text', { x: px, y: py + 224, 'text-anchor': 'middle' }, bg); bt.textContent = 'A + B вместе';
-    bindPress(bg, p => apply(id, 'A+B', p));
+    bindPress(bg, p => apply(id, 'A+B', p), Boolean(sw.rules['A+B|двойное']));
   }
   const n = el('text', { x: px, y: py + 270, 'text-anchor': 'middle', 'font-size': 14, fill: '#777' }, g); n.textContent = sw.note;
 }
 const modes = { modeAuto: 'auto', modeShort: 'short', modeHold: 'hold' };
+if (Object.values(CFG.switches).some(sw => Object.keys(sw.rules).some(key => key.endsWith('|двойное')))) {
+  const button = document.createElement('button');
+  button.id = 'modeDouble';
+  button.textContent = 'Всё «двойное»';
+  $('modeHold').after(button);
+  modes.modeDouble = 'double';
+}
 for (const [id, m] of Object.entries(modes)) $(id).onclick = () => {
   mode = m; for (const i of Object.keys(modes)) $(i).classList.toggle('active', i === id);
 };
