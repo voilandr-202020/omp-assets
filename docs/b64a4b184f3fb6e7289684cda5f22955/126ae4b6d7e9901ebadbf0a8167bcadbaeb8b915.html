@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer">
 
 
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тест выключателей — Гостиная с кухней и коридором (1.1)</title>
@@ -34,10 +35,12 @@
   .key.pressed rect { fill: #c5cae9; }
   .key.held rect { fill: #ffcc80; }
   .key text { font-size: 30px; font-weight: 700; fill: #444; pointer-events: none; }
+  .compact .key text { font-size: 45px; }
   .both rect { fill: #3949ab; stroke: none; }
   .both.pressed rect { fill: #7986cb; }
   .both.held rect { fill: #ef6c00; }
   .both text { font-size: 17px; font-weight: 600; fill: #fff; }
+  .compact .both text { font-size: 25.5px; }
   .glow { fill: #ffd54f; opacity: 0; transition: opacity .2s; }
   .glow.on { opacity: .6; }
   .lamp { fill: #cfd8dc; stroke: #37474f; stroke-width: 2.5; transition: fill .15s; }
@@ -208,8 +211,9 @@ for (const [id, sw] of Object.entries(CFG.switches)) {
   } else el('circle', { id: 'm' + id, r: 0 }, $('marks'));
   const PS = CFG.ps || 1;
   const g = el('g', { transform: `translate(${px} ${py}) scale(${PS}) translate(${-px} ${-py})` }, $('plates'));
-  el('rect', { x: px - 110, y: py, width: 220, height: 285, rx: 14, fill: '#fafafa', stroke: '#3949ab', 'stroke-width': 2 }, g);
-  const title = el('text', { x: px, y: py + 28, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#222' }, g);
+  const panelWidth = CFG.compact ? 325 : 220;
+  el('rect', { x: px - panelWidth / 2, y: py, width: panelWidth, height: 285, rx: 14, fill: '#fafafa', stroke: '#3949ab', 'stroke-width': 2 }, g);
+  const title = el('text', { x: px, y: py + (CFG.compact ? 32 : 28), 'text-anchor': 'middle', 'font-size': CFG.compact ? 30 : 20, 'font-weight': 700, fill: '#222' }, g);
   title.textContent = sw.title || ('Выключатель ' + sw.idx);
   const kw = keys.length === 1 ? 200 : 98;
   keys.forEach((k, i) => {
