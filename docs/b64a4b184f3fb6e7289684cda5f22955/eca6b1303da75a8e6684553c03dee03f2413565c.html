@@ -24,7 +24,13 @@
   #log .warn { color: #c62828; }
   .muted { color: #888; }
   .key { cursor: pointer; touch-action: none; }
-  .compact .key { touch-action: pan-y pinch-zoom; }
+  .switch-row { flex: 1 1 100%; min-width: 0; display: flex; gap: 8px; overflow-x: auto; padding: 3px 3px 8px; }
+  .switch-card { flex: 0 0 134px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; padding: 6px; border: 1px solid #3949ab; border-radius: 8px; background: #fafafa; }
+  .switch-title { grid-column: 1 / -1; text-align: center; font-size: 17px; font-weight: 700; }
+  .switch-card button { touch-action: manipulation; min-height: 56px; padding: 0; border: 1px solid #9e9e9e; border-radius: 6px; background: #ececec; color: #222; font-size: 25px; font-weight: 700; }
+  .switch-card .both { grid-column: 1 / -1; min-height: 44px; font-size: 16px; color: #fff; background: #3949ab; }
+  .switch-card .pressed { background: #c5cae9; color: #222; }
+  .switch-card .held { background: #ffcc80; color: #222; }
   .plan-scroll { flex: 1 1 100%; min-width: 0; overflow-x: auto; }
   .plan-scroll svg { display: block; }
   .plan-zoom { margin-top: 6px; align-items: center; }
@@ -32,12 +38,10 @@
   .key.pressed rect { fill: #c5cae9; }
   .key.held rect { fill: #ffcc80; }
   .key text { font-size: 30px; font-weight: 700; fill: #444; pointer-events: none; }
-  .compact .key text { font-size: 45px; }
   .both rect { fill: #3949ab; stroke: none; }
   .both.pressed rect { fill: #7986cb; }
   .both.held rect { fill: #ef6c00; }
   .both text { font-size: 17px; font-weight: 600; fill: #fff; }
-  .compact .both text { font-size: 25.5px; }
   .glow { fill: #ffd54f; opacity: 0; transition: opacity .2s; }
   .glow.on { opacity: .6; }
   .lamp { fill: #cfd8dc; stroke: #37474f; stroke-width: 2.5; transition: fill .15s; }
@@ -83,14 +87,15 @@
 </div>
 </div>
 <script>
-const CFG = {"title": "Мастер-спальня", "hint": "97.1, 99.2, 102.1 и 104.1 — по таблице Wirenboard. 106.1 — черновик. На 106.1 удержание A закрывает, B открывает шторы в тренажёре. Назначение клавиш и выход привода требуют согласования.", "img": "spalnya_plan.png", "imgW": 645, "imgH": 804, "w": 645, "h": 930, "compact": true, "wide": true, "planMaxWidth": 510, "ps": 0.36, "mr": 8, "is": 0.68, "out": "~/workspace/remont/files/wirenboard-trenazher/Мастер-спальня — тренажёр выключателей.html", "masks": [[[0, 0], [105, 0], [199, 80], [62, 290], [62, 715], [0, 715]], [[173, 774], [215, 774], [215, 804], [0, 804], [0, 784], [173, 784]], [[268, 310], [537, 310], [537, 339], [268, 339]], [[268, 310], [537, 310], [537, 339], [268, 339]]], "items": [{"kind": "spot", "out": "397", "c": [530, 545]}, {"kind": "spot", "out": "397", "c": [530, 193]}, {"kind": "spot", "out": "395", "c": [294, 369]}, {"kind": "spot", "out": "396", "c": [148, 214]}, {"kind": "wall", "out": "391", "c": [580, 537]}, {"kind": "wall", "out": "392", "c": [580, 209]}, {"kind": "poly", "out": "393", "pts": [[63, 730], [63, 271], [175, 124], [569, 124]]}, {"kind": "poly", "out": "394", "pts": [[580, 224], [580, 514], [580, 676], [126, 676]]}, {"kind": "wall", "out": "398", "c": [174, 129]}, {"kind": "curtain", "out": "RBedroomCurtain", "a": [255, 115], "b": [567, 115], "so": [0, -22]}], "switches": {"s97": {"idx": "97.1", "title": "97.1", "mark": [231, 730], "plate": [62, 816], "rules": {"A|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "A|удержание": {"out": [], "op": "none", "text": "Резерв"}, "B|короткое": {"out": ["393", "394"], "op": "toggle", "text": "Подсветка 112.1 и 112.2 — вкл/выкл вместе"}, "B|удержание": {"out": [], "op": "none", "text": "Резерв"}, "A+B|короткое": {"out": ["393", "394"], "op": "toggle", "text": "Подсветка 112.1 и 112.2 — вкл/выкл вместе"}, "A+B|удержание": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Выключить весь свет мастер-спальни"}}, "di": "291"}, "s99": {"idx": "99.2", "title": "99.2", "mark": [580, 552], "plate": [193, 816], "rules": {"A|короткое": {"out": ["391"], "op": "toggle", "text": "Настенный светильник 100.1 — вкл/выкл"}, "A|удержание": {"out": ["397"], "op": "toggle", "text": "Потолочные В37 и В39 — вкл/выкл вместе"}, "B|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "B|удержание": {"out": [], "op": "none", "text": "Резерв"}, "A+B|короткое": {"out": [], "op": "none", "text": "Резерв"}, "A+B|удержание": {"out": [], "op": "none", "text": "Резерв"}}, "di": "292"}, "s102": {"idx": "102.1", "title": "102.1", "mark": [580, 171], "plate": [322, 816], "rules": {"A|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "A|удержание": {"out": [], "op": "none", "text": "Резерв"}, "B|короткое": {"out": ["392"], "op": "toggle", "text": "Настенный светильник 101.1 — вкл/выкл"}, "B|удержание": {"out": ["397"], "op": "toggle", "text": "Потолочные В37 и В39 — вкл/выкл вместе"}, "A+B|короткое": {"out": [], "op": "none", "text": "Резерв"}, "A+B|удержание": {"out": [], "op": "none", "text": "Резерв"}}, "di": "293"}, "s104": {"idx": "104.1", "title": "104.1", "mark": [259, 99], "plate": [451, 816], "rules": {"A|короткое": {"out": ["398"], "op": "toggle", "text": "Свет на балконе — вкл/выкл"}, "A|удержание": {"out": [], "op": "none", "text": "Резерв"}, "B|короткое": {"out": ["398"], "op": "toggle", "text": "Свет на балконе — вкл/выкл"}, "B|удержание": {"out": [], "op": "none", "text": "Резерв"}, "A+B|короткое": {"out": [], "op": "none", "text": "Резерв"}, "A+B|удержание": {"out": [], "op": "none", "text": "Резерв"}}, "di": "294"}, "s106": {"idx": "106.1", "title": "106.1 · черновик", "mark": [164, 136], "plate": [581, 816], "rules": {"A|короткое": {"out": ["395"], "op": "toggle", "text": "Черновик: Потолочный В38 — вкл/выкл"}, "A|удержание": {"out": ["RBedroomCurtain"], "op": "close", "text": "Черновик: Закрыть шторы"}, "B|короткое": {"out": ["396"], "op": "toggle", "text": "Черновик: Потолочный В40 — вкл/выкл"}, "B|удержание": {"out": ["RBedroomCurtain"], "op": "open", "text": "Черновик: Открыть шторы"}, "A+B|короткое": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Черновик: Выключить весь свет мастер-спальни"}, "A+B|удержание": {"out": [], "op": "none", "text": "Черновик: Резерв"}}, "di": "295"}}};
+const CFG = {"title": "Мастер-спальня", "hint": "97.1, 99.2, 102.1 и 104.1 — по таблице Wirenboard. 106.1 — черновик. На 106.1 удержание A закрывает, B открывает шторы в тренажёре. Назначение клавиш и выход привода требуют согласования.", "img": "spalnya_plan.png", "imgW": 645, "imgH": 804, "w": 645, "h": 930, "compact": true, "wide": true, "planMaxWidth": 510, "ps": 0.36, "mr": 8, "is": 0.68, "out": "~/workspace/remont/files/wirenboard-trenazher/Мастер-спальня — тренажёр выключателей.html", "masks": [[[0, 0], [105, 0], [199, 80], [62, 290], [62, 715], [0, 715]], [[173, 774], [215, 774], [215, 804], [0, 804], [0, 784], [173, 784]], [[268, 310], [537, 310], [537, 339], [268, 339]], [[268, 310], [537, 310], [537, 339], [268, 339]]], "items": [{"kind": "spot", "out": "397", "c": [530, 545]}, {"kind": "spot", "out": "397", "c": [530, 193]}, {"kind": "spot", "out": "395", "c": [294, 369]}, {"kind": "spot", "out": "396", "c": [148, 214]}, {"kind": "wall", "out": "391", "c": [580, 537]}, {"kind": "wall", "out": "392", "c": [580, 209]}, {"kind": "poly", "out": "393", "pts": [[63, 730], [63, 271], [175, 124], [569, 124]]}, {"kind": "poly", "out": "394", "pts": [[580, 224], [580, 514], [580, 676], [126, 676]]}, {"kind": "wall", "out": "398", "c": [174, 129]}, {"kind": "curtain", "out": "RBedroomCurtain", "a": [255, 115], "b": [567, 115], "so": [0, -22]}], "switches": {"s97": {"idx": "97.1", "title": "97.1", "mark": [231, 730], "plate": [62, 816], "rules": {"A|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "A|удержание": {"out": [], "op": "none", "text": "Резерв"}, "B|короткое": {"out": ["393", "394"], "op": "toggle", "text": "Подсветка 112.1 и 112.2 — вкл/выкл вместе"}, "B|удержание": {"out": [], "op": "none", "text": "Резерв"}, "A+B|короткое": {"out": [], "op": "none", "text": "Резерв"}, "A+B|удержание": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Выключить весь свет мастер-спальни"}}, "di": "291"}, "s99": {"idx": "99.2", "title": "99.2", "mark": [580, 552], "plate": [193, 816], "rules": {"A|короткое": {"out": ["391"], "op": "toggle", "text": "Настенный светильник 100.1 — вкл/выкл"}, "A|удержание": {"out": ["397"], "op": "toggle", "text": "Потолочные В37 и В39 — вкл/выкл вместе"}, "B|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "B|удержание": {"out": [], "op": "none", "text": "Резерв"}, "A+B|короткое": {"out": [], "op": "none", "text": "Резерв"}, "A+B|удержание": {"out": [], "op": "none", "text": "Резерв"}}, "di": "292"}, "s102": {"idx": "102.1", "title": "102.1", "mark": [580, 171], "plate": [322, 816], "rules": {"A|короткое": {"out": ["395"], "op": "toggle", "text": "Потолочный В38 — вкл/выкл"}, "A|удержание": {"out": [], "op": "none", "text": "Резерв"}, "B|короткое": {"out": ["392"], "op": "toggle", "text": "Настенный светильник 101.1 — вкл/выкл"}, "B|удержание": {"out": ["397"], "op": "toggle", "text": "Потолочные В37 и В39 — вкл/выкл вместе"}, "A+B|короткое": {"out": [], "op": "none", "text": "Резерв"}, "A+B|удержание": {"out": [], "op": "none", "text": "Резерв"}}, "di": "293"}, "s104": {"idx": "104.1", "title": "104.1", "mark": [259, 99], "plate": [451, 816], "rules": {"A|короткое": {"out": ["398"], "op": "toggle", "text": "Свет на балконе — вкл/выкл"}, "A|удержание": {"out": [], "op": "none", "text": "Резерв"}, "B|короткое": {"out": ["398"], "op": "toggle", "text": "Свет на балконе — вкл/выкл"}, "B|удержание": {"out": [], "op": "none", "text": "Резерв"}, "A+B|короткое": {"out": [], "op": "none", "text": "Резерв"}, "A+B|удержание": {"out": [], "op": "none", "text": "Резерв"}}, "di": "294"}, "s106": {"idx": "106.1", "title": "106.1 · черновик", "mark": [164, 136], "plate": [581, 816], "rules": {"A|короткое": {"out": ["395"], "op": "toggle", "text": "Черновик: Потолочный В38 — вкл/выкл"}, "A|удержание": {"out": ["RBedroomCurtain"], "op": "close", "text": "Черновик: Закрыть шторы"}, "B|короткое": {"out": ["396"], "op": "toggle", "text": "Черновик: Потолочный В40 — вкл/выкл"}, "B|удержание": {"out": ["RBedroomCurtain"], "op": "open", "text": "Черновик: Открыть шторы"}, "A+B|короткое": {"out": ["391", "392", "393", "394", "395", "396", "397"], "op": "off", "text": "Черновик: Выключить весь свет мастер-спальни"}, "A+B|удержание": {"out": [], "op": "none", "text": "Черновик: Резерв"}}, "di": "295"}}};
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 const $ = id => document.getElementById(id);
 const svg = $('plan');
-svg.setAttribute('viewBox', `0 0 ${CFG.w} ${CFG.h}`);
+svg.setAttribute('viewBox', `0 0 ${CFG.w} ${CFG.compact ? CFG.imgH : CFG.h}`);
 if (CFG.wide) { svg.style.maxWidth = '100%'; svg.style.flexBasis = '100%'; }
+let switchRow;
 if (CFG.compact) {
   svg.classList.add('compact');
   const viewport = document.createElement('div');
@@ -98,6 +103,10 @@ if (CFG.compact) {
   if (CFG.planMaxWidth) viewport.style.maxWidth = CFG.planMaxWidth + 'px';
   svg.before(viewport);
   viewport.append(svg);
+  switchRow = document.createElement('section');
+  switchRow.className = 'switch-row';
+  switchRow.setAttribute('aria-label', 'Выключатели');
+  viewport.before(switchRow);
   const controls = document.createElement('div');
   controls.className = 'row plan-zoom';
   controls.innerHTML = '<button type="button" aria-label="Уменьшить план">−</button><button type="button" aria-label="Увеличить план">+</button><span aria-live="polite"></span>';
@@ -201,17 +210,43 @@ function bindPress(node, cb) {
   }
   node.addEventListener('contextmenu', e => e.preventDefault());
 }
+function renderSwitchCard(id, sw, keys) {
+  const card = document.createElement('div');
+  card.className = 'switch-card';
+  const title = document.createElement('div');
+  title.className = 'switch-title';
+  title.textContent = sw.title || sw.idx;
+  card.append(title);
+  for (const key of keys.length > 1 ? [...keys, 'A+B'] : keys) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = key === 'A+B' ? 'key both' : 'key';
+    button.textContent = key === 'A+B' ? 'A + B вместе' : key;
+    button.setAttribute('aria-label', `${sw.idx}, клавиша ${button.textContent}`);
+    if (keys.length === 1) button.style.gridColumn = '1 / -1';
+    bindPress(button, press => apply(id, key, press));
+    button.addEventListener('click', event => {
+      if (event.detail === 0) apply(id, key, mode === 'hold' ? 'удержание' : 'короткое');
+    });
+    card.append(button);
+  }
+  switchRow.append(card);
+}
 for (const [id, sw] of Object.entries(CFG.switches)) {
   const [px, py] = sw.plate, keys = sw.keys || ['A', 'B'];
   if (sw.mark) { const [mx, my] = sw.mark;
     el('circle', { id: 'm' + id, class: 'mark', cx: mx, cy: my, r: CFG.mr || 16 }, $('marks'));
-    el('line', { x1: mx, y1: my + 16, x2: px, y2: py, stroke: '#3949ab', 'stroke-width': 1.5, 'stroke-dasharray': '5 6', opacity: .35 }, $('leaders'));
+    if (!CFG.compact) el('line', { x1: mx, y1: my + 16, x2: px, y2: py, stroke: '#3949ab', 'stroke-width': 1.5, 'stroke-dasharray': '5 6', opacity: .35 }, $('leaders'));
   } else el('circle', { id: 'm' + id, r: 0 }, $('marks'));
+  if (CFG.compact) {
+    renderSwitchCard(id, sw, keys);
+    continue;
+  }
   const PS = CFG.ps || 1;
   const g = el('g', { transform: `translate(${px} ${py}) scale(${PS}) translate(${-px} ${-py})` }, $('plates'));
-  const panelWidth = CFG.compact ? 325 : 220;
+  const panelWidth = 220;
   el('rect', { x: px - panelWidth / 2, y: py, width: panelWidth, height: 285, rx: 14, fill: '#fafafa', stroke: '#3949ab', 'stroke-width': 2 }, g);
-  const title = el('text', { x: px, y: py + (CFG.compact ? 32 : 28), 'text-anchor': 'middle', 'font-size': CFG.compact ? 30 : 20, 'font-weight': 700, fill: '#222' }, g);
+  const title = el('text', { x: px, y: py + 28, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#222' }, g);
   title.textContent = sw.title || ('Выключатель ' + sw.idx);
   const kw = keys.length === 1 ? 200 : 98;
   keys.forEach((k, i) => {
@@ -226,9 +261,7 @@ for (const [id, sw] of Object.entries(CFG.switches)) {
     const bt = el('text', { x: px, y: py + 224, 'text-anchor': 'middle' }, bg); bt.textContent = 'A + B вместе';
     bindPress(bg, p => apply(id, 'A+B', p));
   }
-  if (!CFG.compact) {
-    const n = el('text', { x: px, y: py + 270, 'text-anchor': 'middle', 'font-size': 14, fill: '#777' }, g); n.textContent = sw.note;
-  }
+  const n = el('text', { x: px, y: py + 270, 'text-anchor': 'middle', 'font-size': 14, fill: '#777' }, g); n.textContent = sw.note;
 }
 const modes = { modeAuto: 'auto', modeShort: 'short', modeHold: 'hold' };
 for (const [id, m] of Object.entries(modes)) $(id).onclick = () => {
